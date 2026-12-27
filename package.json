@@ -14,6 +14,7 @@
     "ios": "rm -rf ios; npm run sanitize-project; expo run:ios --no-build-cache --device",
     "web": "expo start --web",
     "build:web": "expo export --platform web",
+    "build:apk": "rm -rf android; npx expo prebuild --platform android && cd android && ./gradlew assembleRelease",
     "lint": "expo lint",
     "epil": "eas build --profile preview --platform ios --local",
     "epal": "eas build --profile preview --platform android --local",
