@@ -1,0 +1,11 @@
+[build]
+  command = "EXPO_PUBLIC_SITE_URL=$URL npm run build:web && cp dist/+not-found.html dist/404.html"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/_expo/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
