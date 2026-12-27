@@ -1,5 +1,4 @@
 import { NotFound } from "@/components/NotFound";
-import { PageHead } from "@/components/PageHead";
 import { createMetadata } from "@/utils/pageMetadata";
 
 const PAGE = {
@@ -10,10 +9,5 @@ const PAGE = {
 export const generateMetadata = () => createMetadata(PAGE);
 
 export default function NotFoundScreen() {
-  return (
-    <>
-      <PageHead {...PAGE} />
-      <NotFound />
-    </>
-  );
+  return <NotFound />;
 }

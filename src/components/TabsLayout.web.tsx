@@ -38,7 +38,11 @@ export function TabsLayout() {
 
 function MenuLink({ title, isFocused, ...props }: Omit<TabTriggerSlotProps, "ref"> & { title: string }) {
   return (
-    <Pressable {...props} style={[styles.link, isFocused && styles.linkCurrent]}>
+    <Pressable
+      {...props}
+      aria-current={isFocused ? "page" : undefined}
+      style={[styles.link, isFocused && styles.linkCurrent]}
+    >
       <AppText variant="strong" style={[styles.linkText, isFocused && styles.linkTextCurrent]}>
         {title}
       </AppText>

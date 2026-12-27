@@ -17,7 +17,7 @@ export function PlaybackBar({ playback, count }: PlaybackBarProps) {
       <HeaderButton title={isPlaying ? "Pause" : isAtEnd ? "Replay" : "Play"} onPress={togglePlaying} />
       <Slider
         accessibilityLabel="Moment"
-        accessibilityValue={{ text: progress }}
+        accessibilityValue={{ min: 0, max: count, now: position, text: progress }}
         minimumValue={0}
         maximumValue={count}
         step={1}

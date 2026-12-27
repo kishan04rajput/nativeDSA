@@ -1,4 +1,4 @@
-import type { Ref } from "react";
+import { useId, type Ref } from "react";
 import { StyleSheet, TextInput, type TextInputInstance, type TextInputProps } from "react-native";
 import { COLORS, FONTS } from "@/theme";
 
@@ -6,9 +6,11 @@ type CommandFieldProps = TextInputProps & { fieldRef: Ref<TextInputInstance> };
 
 /** A text field that leaves commands the way they were typed. */
 export function CommandField({ fieldRef, style, ...props }: CommandFieldProps) {
+  const id = useId();
   return (
     <TextInput
       ref={fieldRef}
+      id={id}
       autoCapitalize="none"
       autoComplete="off"
       autoCorrect={false}

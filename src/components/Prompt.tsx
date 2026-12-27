@@ -156,7 +156,13 @@ export function Prompt({ program, entries, input, inputRef, isTyping, onInputCha
 }
 
 const styles = StyleSheet.create({
-  prompt: { borderTopWidth: 1, borderTopColor: COLORS.line, backgroundColor: COLORS.fieldDeep },
+  /** Leaves room on web so the fixed bottom-right Netlify badge does not cover the Run button. */
+  prompt: {
+    borderTopWidth: 1,
+    borderTopColor: COLORS.line,
+    backgroundColor: COLORS.fieldDeep,
+    paddingBottom: Platform.OS === "web" ? 64 : 0,
+  },
   promptFocused: { borderTopColor: COLORS.gold },
   line: {
     flexDirection: "row",
