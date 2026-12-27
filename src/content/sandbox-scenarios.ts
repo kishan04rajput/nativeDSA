@@ -58,7 +58,20 @@ export const CODE_REFERENCE: { heading: string; examples: [code: string, meaning
       ["nums.pop_back();", "Remove the last bead."],
       ["nums.insert(nums.begin() + 1, 6);", "Put a 6 at index 1."],
       ["nums.erase(nums.begin());", "Remove the first bead."],
+      ["nums.erase(nums.begin() + 1, nums.begin() + 3);", "Remove a range of beads."],
+      ["nums.clear();", "Remove every bead."],
+      ["vector<vector<int>> grid(3, vector<int>(4, 0));", "Make a 3×4 grid filled with 0."],
       ["for (int value : nums) cout << value << ' ';", "Print every bead."],
+    ],
+  },
+  {
+    heading: "Strings",
+    examples: [
+      ["string text = \"nativeDSA\";\ncout << text.substr(0, 6);", "Cut out part of a string."],
+      ["string text = \"beads\";\ncout << text.find('a');", "Find where a character first appears."],
+      ["string text = \"banana\";\ncout << count(text.begin(), text.end(), 'a');", "Count how often a character appears."],
+      ["int num = stoi(\"42\");\ncout << num + 1;", "Turn text into a number."],
+      ["string text = \"n=\" + to_string(7);\ncout << text;", "Turn a number into text."],
     ],
   },
   {
@@ -79,6 +92,7 @@ export const CODE_REFERENCE: { heading: string; examples: [code: string, meaning
       ["stack<int> plates;\nplates.push(1);\nplates.push(2);", "The last one in is the first one out."],
       ["queue<int> line;\nline.push(1);\nline.push(2);", "The first one in is the first one out."],
       ["priority_queue<int> heap;\nfor (int value : {3, 9, 4}) heap.push(value);", "The biggest one is always on top."],
+      ["priority_queue<int, vector<int>, greater<int>> minHeap;\nfor (int value : {9, 3, 5}) minHeap.push(value);", "The smallest one is always on top."],
       ["deque<int> both = {1, 2};\nboth.push_front(0);", "Open at both ends."],
     ],
   },
@@ -86,8 +100,19 @@ export const CODE_REFERENCE: { heading: string; examples: [code: string, meaning
     heading: "Sets and maps",
     examples: [
       ["set<int> sorted = {5, 1, 3, 1};", "Sorted, and without duplicates."],
+      ["set<int, greater<int>> desc = {3, 1, 5};", "Sorted from big to small."],
+      ["unordered_set<string> words;\nwords.insert(\"cpp\");\ncout << words.count(\"cpp\");", "Fast lookup for unique values."],
       ["map<string, int> ages;\nages[\"Mira\"] = 31;", "Look up a value by its key."],
       ["unordered_map<int, int> counts;\nfor (int value : {4, 2, 4}) counts[value]++;", "Count how often each value appears."],
+    ],
+  },
+  {
+    heading: "Constants and math",
+    examples: [
+      ["cout << INT_MIN << ' ' << INT_MAX;", "Smallest and largest int values."],
+      ["cout << abs(4 - 9);", "Distance from zero."],
+      ["cout << gcd(12, 18);", "Greatest common divisor."],
+      ["int a = 12, b = 18;\ncout << (a / gcd(a, b)) * b;", "Least common multiple."],
     ],
   },
   {

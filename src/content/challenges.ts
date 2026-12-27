@@ -636,6 +636,146 @@ int cost = minRopeCost(ropes);`,
     check: `vector<int> empty, one = {5}, two = {3, 8};
 cout << cost << ' ' << minRopeCost(empty) << ' ' << minRopeCost(one) << ' ' << minRopeCost(two);`,
   },
+  {
+    slug: "single-number",
+    title: "Single number",
+    summary: "Find the only bead that does not have a matching twin.",
+    track: "Hashing",
+    brief: "Every bead in `nums` appears twice except one. Write `int singleNumber(vector<int>& nums)` to return that lonely value. Then create `alone`.",
+    hint: "XORing a number with itself gives 0, and XORing with 0 leaves a number unchanged. Or count with an `unordered_map`.",
+    setup: "vector<int> nums = {4, 1, 2, 1, 2};",
+    starter: "int singleNumber(vector<int>& nums) {\n\n  return 0;\n}\nint alone = singleNumber(nums);",
+    solution: `int singleNumber(vector<int>& nums) {
+  int result = 0;
+  for (int value : nums) result = result ^ value;
+  return result;
+}
+int alone = singleNumber(nums);`,
+    check: `vector<int> one = {7}, neg = {-3, 5, -3};
+cout << alone << ' ' << singleNumber(one) << ' ' << singleNumber(neg);`,
+  },
+  {
+    slug: "valid-anagram",
+    title: "Valid anagram",
+    summary: "Check whether two words use the exact same letters.",
+    track: "Hashing",
+    brief: "Write `bool isAnagram(string a, string b)`. Return true when `b` can be made by rearranging the letters of `a`. Then create `match`.",
+    hint: "Two strings of different lengths cannot match. Count each letter in an `unordered_map<char, int>` — add for `a`, subtract for `b`.",
+    setup: 'string first = "listen";\nstring second = "silent";',
+    starter: "bool isAnagram(string a, string b) {\n\n  return false;\n}\nbool match = isAnagram(first, second);",
+    solution: `bool isAnagram(string a, string b) {
+  if (a.size() != b.size()) return false;
+  unordered_map<char, int> counts;
+  for (char ch : a) counts[ch]++;
+  for (char ch : b) {
+    counts[ch]--;
+    if (counts[ch] < 0) return false;
+  }
+  return true;
+}
+bool match = isAnagram(first, second);`,
+    check: `cout << match << ' ' << isAnagram("rat", "car") << ' ' << isAnagram("a", "ab") << ' ' << isAnagram("", "") << ' ' << isAnagram("aabb", "baba");`,
+  },
+  {
+    slug: "rotate-array-k",
+    title: "Rotate by k",
+    summary: "Shift every bead k places to the right, wrapping around the end.",
+    track: "Searching",
+    brief: "Write `rotateBy(nums, k)`, shifting all beads `k` steps to the right (wrapping around). Then call it with `k = 2`.",
+    hint: "Use `k = k % nums.size()`. Reverse the whole thread, then reverse the first `k` beads, then reverse the rest.",
+    setup: "vector<int> nums = {1, 2, 3, 4, 5, 6};",
+    starter: "void rotateBy(vector<int>& nums, int k) {\n\n}\nrotateBy(nums, 2);",
+    solution: `void rotateBy(vector<int>& nums, int k) {
+  int n = (int)nums.size();
+  if (n == 0) return;
+  k = k % n;
+  reverse(nums.begin(), nums.end());
+  reverse(nums.begin(), nums.begin() + k);
+  reverse(nums.begin() + k, nums.end());
+}
+rotateBy(nums, 2);`,
+    check: `vector<int> empty, one = {9}, full = {1, 2, 3};
+rotateBy(empty, 3); rotateBy(one, 5); rotateBy(full, 6);
+for (int v : nums) cout << v << ' ';
+cout << '|';
+for (int v : one) cout << v << ' ';
+for (int v : full) cout << v << ' ';
+cout << empty.size();`,
+  },
+  {
+    slug: "product-except-self",
+    title: "Product except self",
+    summary: "Multiply every other bead without using division.",
+    track: "Searching",
+    brief: "Write `vector<int> productExceptSelf(vector<int>& nums)` where each slot holds the product of all other beads, without dividing. Then create `products`.",
+    hint: "Walk left to right storing prefix products, then walk right to left multiplying by the running suffix product.",
+    setup: "vector<int> nums = {1, 2, 3, 4};",
+    starter: "vector<int> productExceptSelf(vector<int>& nums) {\n\n  return {};\n}\nvector<int> products = productExceptSelf(nums);",
+    solution: `vector<int> productExceptSelf(vector<int>& nums) {
+  int n = (int)nums.size();
+  vector<int> result(n, 1);
+  int prefix = 1;
+  for (int i = 0; i < n; i++) {
+    result[i] = prefix;
+    prefix *= nums[i];
+  }
+  int suffix = 1;
+  for (int i = n - 1; i >= 0; i--) {
+    result[i] *= suffix;
+    suffix *= nums[i];
+  }
+  return result;
+}
+vector<int> products = productExceptSelf(nums);`,
+    check: `vector<int> withZero = {2, 0, 3, 4}, two = {5, 6};
+for (int v : products) cout << v << ' ';
+cout << '|';
+for (int v : productExceptSelf(withZero)) cout << v << ' ';
+cout << '|';
+for (int v : productExceptSelf(two)) cout << v << ' ';`,
+  },
+  {
+    slug: "best-time-to-buy-ii",
+    title: "Buy and sell many times",
+    summary: "Catch every upward climb in price for the biggest total profit.",
+    track: "Greedy choices",
+    brief: "Write `int totalProfit(vector<int>& prices)`. You may buy and sell as many times as you like, holding at most one share at a time. Then create `gain`.",
+    hint: "Every day the price rises from yesterday, add that positive difference to your total profit.",
+    setup: "vector<int> prices = {7, 1, 5, 3, 6, 4};",
+    starter: "int totalProfit(vector<int>& prices) {\n\n  return 0;\n}\nint gain = totalProfit(prices);",
+    solution: `int totalProfit(vector<int>& prices) {
+  int total = 0;
+  for (int i = 1; i < (int)prices.size(); i++) {
+    if (prices[i] > prices[i - 1]) total += prices[i] - prices[i - 1];
+  }
+  return total;
+}
+int gain = totalProfit(prices);`,
+    check: `vector<int> up = {1, 2, 3, 4, 5}, down = {9, 5, 2}, empty;
+cout << gain << ' ' << totalProfit(up) << ' ' << totalProfit(down) << ' ' << totalProfit(empty);`,
+  },
+  {
+    slug: "fibonacci-number",
+    title: "Fibonacci number",
+    summary: "Add the previous two beads to find the next one.",
+    track: "Dynamic programming",
+    brief: "Write `int fib(int n)` where `fib(0) = 0`, `fib(1) = 1`, and each next value is the sum of the two before it. Then create `answer` for `n = 8`.",
+    hint: "Keep just the last two values in variables and step forward from 2 to `n`.",
+    setup: "int n = 8;",
+    starter: "int fib(int n) {\n\n  return 0;\n}\nint answer = fib(n);",
+    solution: `int fib(int n) {
+  if (n <= 1) return n;
+  int prev = 0, curr = 1;
+  for (int i = 2; i <= n; i++) {
+    int next = prev + curr;
+    prev = curr;
+    curr = next;
+  }
+  return curr;
+}
+int answer = fib(n);`,
+    check: `cout << answer << ' ' << fib(0) << ' ' << fib(1) << ' ' << fib(2) << ' ' << fib(10);`,
+  },
 ];
 
 export const findChallenge = (slug: string) => CHALLENGES.find((challenge) => challenge.slug === slug);
