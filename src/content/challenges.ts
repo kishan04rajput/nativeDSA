@@ -329,6 +329,313 @@ int count = islands(grid);`,
 int minutes = lastToHear(graph, 0);`,
     check: "vector<vector<pair<int, int>>> alone = {{}, {}}, one = {{}}; cout << minutes << ' ' << lastToHear(graph, 1) << ' ' << lastToHear(alone, 0) << ' ' << lastToHear(one, 0);",
   },
+  {
+    slug: "rotate-by-one",
+    title: "Rotate by one",
+    summary: "Shift every bead one step to the right and wrap the last one around.",
+    track: "Searching",
+    brief: "Write `rotateRight(nums)`, which moves the last bead to the front and shifts the rest one spot to the right. Then call it.",
+    hint: "Save the last value, walk backwards copying each bead from the one before it, and put the saved value at index 0.",
+    setup: "vector<int> nums = {3, 7, 2, 9, 5};",
+    starter: "void rotateRight(vector<int>& nums) {\n\n}\nrotateRight(nums);",
+    solution: `void rotateRight(vector<int>& nums) {
+  if (nums.empty()) return;
+  int last = nums.back();
+  for (int i = (int)nums.size() - 1; i > 0; i--) {
+    nums[i] = nums[i - 1];
+  }
+  nums[0] = last;
+}
+rotateRight(nums);`,
+    check: `vector<vector<int>> tests = {{}, {4}, {1, 2}, {10, 20, 30, 40}};
+for (vector<int> test : tests) { rotateRight(test); for (int value : test) cout << value << ' '; cout << '|'; }
+for (int value : nums) cout << value << ' ';`,
+  },
+  {
+    slug: "first-and-last",
+    title: "First and last",
+    summary: "Find where a repeated value starts and ends in a sorted thread.",
+    track: "Searching",
+    brief: "Write `vector<int> rangeOf(vector<int>& nums, int target)`. Return `{first, last}` indexes of `target` in the sorted thread, or `{-1, -1}` if it is missing. Then create `found` for target 5.",
+    hint: "Run binary search twice: once moving left when you find a match, and once moving right.",
+    setup: "vector<int> nums = {1, 3, 5, 5, 5, 7, 9};",
+    starter: "vector<int> rangeOf(vector<int>& nums, int target) {\n\n  return {-1, -1};\n}\nvector<int> found = rangeOf(nums, 5);",
+    solution: `int findBound(vector<int>& nums, int target, bool findFirst) {
+  int left = 0, right = (int)nums.size() - 1, answer = -1;
+  while (left <= right) {
+    int mid = left + (right - left) / 2;
+    if (nums[mid] == target) {
+      answer = mid;
+      if (findFirst) right = mid - 1;
+      else left = mid + 1;
+    } else if (nums[mid] < target) {
+      left = mid + 1;
+    } else {
+      right = mid - 1;
+    }
+  }
+  return answer;
+}
+vector<int> rangeOf(vector<int>& nums, int target) {
+  return {findBound(nums, target, true), findBound(nums, target, false)};
+}
+vector<int> found = rangeOf(nums, 5);`,
+    check: `vector<int> empty, single = {5}, missing = {1, 2, 4};
+for (int v : found) cout << v << ' ';
+for (int v : rangeOf(nums, 1)) cout << v << ' ';
+for (int v : rangeOf(nums, 6)) cout << v << ' ';
+for (int v : rangeOf(single, 5)) cout << v << ' ';
+for (int v : rangeOf(empty, 5)) cout << v << ' ';
+for (int v : rangeOf(missing, 3)) cout << v << ' ';`,
+  },
+  {
+    slug: "search-rotated",
+    title: "Search a rotated thread",
+    summary: "Find a value in a sorted thread that was cut and spun.",
+    track: "Searching",
+    brief: "Write `int searchRotated(vector<int>& nums, int target)` to return the index of `target`, or -1 if missing. Then create `spot` for target 0.",
+    hint: "At every middle bead, one half is still sorted. Check whether `target` lies inside that sorted half.",
+    setup: "vector<int> nums = {6, 7, 9, 0, 2, 4, 5};",
+    starter: "int searchRotated(vector<int>& nums, int target) {\n\n  return -1;\n}\nint spot = searchRotated(nums, 0);",
+    solution: `int searchRotated(vector<int>& nums, int target) {
+  int left = 0, right = (int)nums.size() - 1;
+  while (left <= right) {
+    int mid = left + (right - left) / 2;
+    if (nums[mid] == target) return mid;
+    if (nums[left] <= nums[mid]) {
+      if (target >= nums[left] && target < nums[mid]) right = mid - 1;
+      else left = mid + 1;
+    } else {
+      if (target > nums[mid] && target <= nums[right]) left = mid + 1;
+      else right = mid - 1;
+    }
+  }
+  return -1;
+}
+int spot = searchRotated(nums, 0);`,
+    check: `vector<int> empty, one = {3}, shifted = {4, 5, 6, 1, 2, 3};
+cout << spot << ' ' << searchRotated(nums, 6) << ' ' << searchRotated(nums, 8) << ' ';
+cout << searchRotated(shifted, 2) << ' ' << searchRotated(one, 3) << ' ' << searchRotated(empty, 3);`,
+  },
+  {
+    slug: "best-time-to-buy",
+    title: "Best time to buy",
+    summary: "Pick one day to buy and a later day to sell for the biggest gain.",
+    track: "Greedy choices",
+    brief: "Write `int maxProfit(vector<int>& prices)`, returning the largest profit from one buy and one later sell (or 0 if prices only drop). Then create `profit`.",
+    hint: "Walk through the prices while tracking the lowest price seen so far and the best profit you could make today.",
+    setup: "vector<int> prices = {7, 1, 5, 3, 6, 4};",
+    starter: "int maxProfit(vector<int>& prices) {\n\n  return 0;\n}\nint profit = maxProfit(prices);",
+    solution: `int maxProfit(vector<int>& prices) {
+  if (prices.empty()) return 0;
+  int lowest = prices[0], best = 0;
+  for (int i = 1; i < (int)prices.size(); i++) {
+    best = max(best, prices[i] - lowest);
+    lowest = min(lowest, prices[i]);
+  }
+  return best;
+}
+int profit = maxProfit(prices);`,
+    check: `vector<int> down = {9, 7, 4, 2}, empty, one = {5}, flat = {3, 3, 3};
+cout << profit << ' ' << maxProfit(down) << ' ' << maxProfit(empty) << ' ' << maxProfit(one) << ' ' << maxProfit(flat);`,
+  },
+  {
+    slug: "balanced-brackets",
+    title: "Balanced brackets",
+    summary: "Check whether every opening bracket closes in the right order.",
+    track: "Lists, stacks and queues",
+    brief: "Write `bool isBalanced(string text)` for `()`, `[]` and `{}`. Return true when every bracket matches properly. Then create `ok` for `text`.",
+    hint: "Push opening brackets onto a `stack<char>`. On a closing bracket, the stack must not be empty and its top must be the matching opener.",
+    setup: 'string text = "{[()]}";',
+    starter: "bool isBalanced(string text) {\n\n  return false;\n}\nbool ok = isBalanced(text);",
+    solution: `bool isBalanced(string text) {
+  stack<char> open;
+  for (char ch : text) {
+    if (ch == '(' || ch == '[' || ch == '{') {
+      open.push(ch);
+    } else {
+      if (open.empty()) return false;
+      char top = open.top();
+      open.pop();
+      if (ch == ')' && top != '(') return false;
+      if (ch == ']' && top != '[') return false;
+      if (ch == '}' && top != '{') return false;
+    }
+  }
+  return open.empty();
+}
+bool ok = isBalanced(text);`,
+    check: `cout << ok << ' ' << isBalanced("") << ' ' << isBalanced("([)]") << ' ' << isBalanced("(((") << ' ' << isBalanced(")") << ' ' << isBalanced("[]{}()");`,
+  },
+  {
+    slug: "middle-of-list",
+    title: "Middle of a list",
+    summary: "Reach the centre bead in a single pass.",
+    track: "Lists, stacks and queues",
+    brief: "Write `Node* middleNode(Node* head)`. For an even length, return the second middle bead. Then create `middle` for `head`.",
+    hint: "Move one pointer one step at a time and another pointer two steps at a time. When the fast one finishes, the slow one is in the middle.",
+    setup: `${LIST_NODE}Node* head = new Node{1, new Node{2, new Node{3, new Node{4, new Node{5, nullptr}}}}};`,
+    starter: "Node* middleNode(Node* head) {\n\n  return nullptr;\n}\nNode* middle = middleNode(head);",
+    solution: `Node* middleNode(Node* head) {
+  Node* slow = head;
+  Node* fast = head;
+  while (fast != nullptr && fast->next != nullptr) {
+    slow = slow->next;
+    fast = fast->next->next;
+  }
+  return slow;
+}
+Node* middle = middleNode(head);`,
+    check: `Node* even = new Node{10, new Node{20, new Node{30, new Node{40, nullptr}}}};
+Node* single = new Node{9, nullptr};
+cout << middle->value << ' ' << middleNode(even)->value << ' ' << middleNode(single)->value << ' ' << (middleNode(nullptr) == nullptr);`,
+  },
+  {
+    slug: "remove-sorted-dups",
+    title: "Remove duplicates",
+    summary: "Drop repeated values from a sorted linked list.",
+    track: "Lists, stacks and queues",
+    brief: "Write `Node* removeDuplicates(Node* head)` for a sorted list so each value appears only once, keeping their order. Then call it on `head`.",
+    hint: "Whenever `current->value == current->next->value`, skip over `current->next` instead of advancing `current`.",
+    setup: `${LIST_NODE}Node* head = new Node{1, new Node{1, new Node{2, new Node{3, new Node{3, new Node{3, nullptr}}}}}};`,
+    starter: "Node* removeDuplicates(Node* head) {\n\n  return head;\n}\nhead = removeDuplicates(head);",
+    solution: `Node* removeDuplicates(Node* head) {
+  Node* current = head;
+  while (current != nullptr && current->next != nullptr) {
+    if (current->value == current->next->value) {
+      current->next = current->next->next;
+    } else {
+      current = current->next;
+    }
+  }
+  return head;
+}
+head = removeDuplicates(head);`,
+    check: `for (Node* n = head; n != nullptr; n = n->next) cout << n->value << ' ';
+Node* allSame = removeDuplicates(new Node{7, new Node{7, new Node{7, nullptr}}});
+for (Node* n = allSame; n != nullptr; n = n->next) cout << n->value << ' ';
+cout << (removeDuplicates(nullptr) == nullptr);`,
+  },
+  {
+    slug: "majority-element",
+    title: "Majority element",
+    summary: "Find the value that shows up more than half the time.",
+    track: "Hashing",
+    brief: "Write `int majority(vector<int>& nums)`, returning the value that appears more than `nums.size() / 2` times, or -1 if none does. Then create `winner`.",
+    hint: "Count occurrences with an `unordered_map`, or cancel different pairs using a candidate and a counter (and verify the candidate at the end).",
+    setup: "vector<int> nums = {3, 2, 3, 1, 3, 3, 2};",
+    starter: "int majority(vector<int>& nums) {\n\n  return -1;\n}\nint winner = majority(nums);",
+    solution: `int majority(vector<int>& nums) {
+  unordered_map<int, int> counts;
+  int need = (int)nums.size() / 2;
+  for (int value : nums) {
+    counts[value]++;
+    if (counts[value] > need) return value;
+  }
+  return -1;
+}
+int winner = majority(nums);`,
+    check: `vector<int> none = {1, 2, 3, 4}, single = {9}, empty;
+cout << winner << ' ' << majority(none) << ' ' << majority(single) << ' ' << majority(empty);`,
+  },
+  {
+    slug: "find-the-duplicate",
+    title: "Find the duplicate",
+    summary: "Spot the repeated bead in a thread of N + 1 numbers.",
+    track: "Hashing",
+    brief: "Write `int findDuplicate(vector<int>& nums)` to return the number that appears more than once (or -1 if all are unique). Then create `dup`.",
+    hint: "Keep track of values you have already seen in an `unordered_set` or `unordered_map`.",
+    setup: "vector<int> nums = {3, 1, 4, 2, 4};",
+    starter: "int findDuplicate(vector<int>& nums) {\n\n  return -1;\n}\nint dup = findDuplicate(nums);",
+    solution: `int findDuplicate(vector<int>& nums) {
+  unordered_map<int, int> seen;
+  for (int value : nums) {
+    if (seen.count(value)) return value;
+    seen[value] = 1;
+  }
+  return -1;
+}
+int dup = findDuplicate(nums);`,
+    check: `vector<int> same = {2, 2}, unique = {1, 2, 3}, empty;
+cout << dup << ' ' << findDuplicate(same) << ' ' << findDuplicate(unique) << ' ' << findDuplicate(empty);`,
+  },
+  {
+    slug: "tree-height",
+    title: "Height of a tree",
+    summary: "Measure the longest path of beads from the root down to a leaf.",
+    track: "Trees",
+    brief: "Write `int height(Node* node)`, counting how many beads are on the longest path from `node` to a leaf (0 for `nullptr`). Then create `depth` for `root`.",
+    hint: "An empty tree has height 0. Otherwise it is 1 plus the taller of the left and right subtrees.",
+    setup: `${TREE_NODE}Node* root = new Node(4);
+root->left = new Node(2);
+root->right = new Node(7);
+root->left->left = new Node(1);
+root->left->left->left = new Node(0);`,
+    starter: "int height(Node* node) {\n\n  return 0;\n}\nint depth = height(root);",
+    solution: `int height(Node* node) {
+  if (node == nullptr) return 0;
+  return 1 + max(height(node->left), height(node->right));
+}
+int depth = height(root);`,
+    check: `Node* one = new Node(5);
+cout << depth << ' ' << height(one) << ' ' << height(nullptr);`,
+  },
+  {
+    slug: "trapping-rain-water",
+    title: "Trap the rain water",
+    summary: "Count how much water fits between walls of different heights.",
+    track: "Dynamic programming",
+    brief: "Each value in `bars` is a wall height. Write `int trappedWater(vector<int>& bars)`, returning how many units of water stay between them. Then create `water`.",
+    hint: "At index `i`, water can rise to `min(tallestLeft[i], tallestRight[i]) - bars[i]`. Precompute those two arrays or walk inward with two pointers.",
+    setup: "vector<int> bars = {3, 0, 2, 0, 4};",
+    starter: "int trappedWater(vector<int>& bars) {\n\n  return 0;\n}\nint water = trappedWater(bars);",
+    solution: `int trappedWater(vector<int>& bars) {
+  int left = 0, right = (int)bars.size() - 1;
+  int leftMax = 0, rightMax = 0, total = 0;
+  while (left < right) {
+    if (bars[left] < bars[right]) {
+      if (bars[left] >= leftMax) leftMax = bars[left];
+      else total += leftMax - bars[left];
+      left++;
+    } else {
+      if (bars[right] >= rightMax) rightMax = bars[right];
+      else total += rightMax - bars[right];
+      right--;
+    }
+  }
+  return total;
+}
+int water = trappedWater(bars);`,
+    check: `vector<int> empty, flat = {2, 2, 2}, valley = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
+cout << water << ' ' << trappedWater(empty) << ' ' << trappedWater(flat) << ' ' << trappedWater(valley);`,
+  },
+  {
+    slug: "connect-the-ropes",
+    title: "Connect the ropes",
+    summary: "Tie every rope into one with the smallest total cost.",
+    track: "Heaps",
+    brief: "Joining two ropes costs the sum of their lengths. Write `int minRopeCost(vector<int>& ropes)` returning the minimum total cost to connect them all. Then create `cost`.",
+    hint: "Always tie the two shortest ropes first using a min `priority_queue`, then push their combined length back in.",
+    setup: "vector<int> ropes = {4, 3, 2, 6};",
+    starter: "int minRopeCost(vector<int>& ropes) {\n\n  return 0;\n}\nint cost = minRopeCost(ropes);",
+    solution: `int minRopeCost(vector<int>& ropes) {
+  if ((int)ropes.size() <= 1) return 0;
+  priority_queue<int, vector<int>, greater<int>> shortest;
+  for (int len : ropes) shortest.push(len);
+  int total = 0;
+  while ((int)shortest.size() > 1) {
+    int first = shortest.top(); shortest.pop();
+    int second = shortest.top(); shortest.pop();
+    int joined = first + second;
+    total += joined;
+    shortest.push(joined);
+  }
+  return total;
+}
+int cost = minRopeCost(ropes);`,
+    check: `vector<int> empty, one = {5}, two = {3, 8};
+cout << cost << ' ' << minRopeCost(empty) << ' ' << minRopeCost(one) << ' ' << minRopeCost(two);`,
+  },
 ];
 
 export const findChallenge = (slug: string) => CHALLENGES.find((challenge) => challenge.slug === slug);
