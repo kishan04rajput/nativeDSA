@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import type { Program } from "@/cpp/values";
 import { useCaret } from "@/hooks/useCaret";
+import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
 import type { CodeEntry } from "@/session/code-session";
 import { useWindowSize } from "@/hooks/useWindowSize";
 import { COLORS, SPACE, TOUCH_SIZE } from "@/theme";
@@ -37,6 +38,7 @@ const CHARACTER_WIDTH = 10;
 
 export function Prompt({ program, entries, input, inputRef, isTyping, onInputChange, onSubmit }: PromptProps) {
   const [isFocused, setIsFocused] = useState(false);
+  const isKeyboardVisible = useKeyboardVisible();
   /** How many runs back the arrow keys have gone. 0 is the code being typed. */
   const [recalled, setRecalled] = useState({ offset: 0, entries });
   /** The unfinished code, kept while the arrow keys show older code. */
@@ -150,7 +152,7 @@ export function Prompt({ program, entries, input, inputRef, isTyping, onInputCha
         />
         <Button title="Run" kind="primary" disabled={input.trim() === ""} onPress={submit} />
       </View>
-      {isFocused && Platform.OS !== "web" && <HelpKeys keys={keys} />}
+      {isFocused && isKeyboardVisible && Platform.OS !== "web" && <HelpKeys keys={keys} />}
     </View>
   );
 }

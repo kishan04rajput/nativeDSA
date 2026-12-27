@@ -18,7 +18,7 @@ export function HelpKeys({ keys }: { keys: HelpKey[] }) {
       <FlashList
         horizontal
         data={keys}
-        keyExtractor={({ title }) => title}
+        keyExtractor={({ title }, index) => `${title}-${index}`}
         keyboardShouldPersistTaps="always"
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.content}
