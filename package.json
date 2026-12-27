@@ -4,12 +4,22 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "start": "expo start",
-    "android": "expo run:android",
-    "ios": "expo run:ios",
+    "start": "expo start -c",
+    "reset-project": "node ./scripts/reset-project.js",
+    "sanitize-project": "npm update --save; npx expo install --fix; npm audit fix; npx expo-doctor@latest",
+    "update-project": "npx npm-check-updates -u && npm install && npx expo install --fix; npm audit fix; npx expo-doctor@latest",
+    "update-expo": "npx expo install expo@latest; npm run sanitize-project",
+    "prebuild": "expo prebuild --clean",
+    "android": "rm -rf android; npm run sanitize-project; EXPO_PUBLIC_ENV=development expo run:android --no-build-cache --device",
+    "ios": "rm -rf ios; npm run sanitize-project; EXPO_PUBLIC_ENV=development expo run:ios --no-build-cache --device",
     "web": "expo start --web",
     "build:web": "expo export --platform web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "epil": "eas build --profile preview --platform ios --local",
+    "epal": "eas build --profile preview --platform android --local",
+    "edil": "eas build --profile development --platform ios --local",
+    "edal": "eas build --profile development --platform android --local",
+    "create-production-builds-local": "eas build --profile production --platform ios --local; eas build --profile production --platform android --local"
   },
   "dependencies": {
     "@expo-google-fonts/atkinson-hyperlegible-mono": "^0.4.1",
