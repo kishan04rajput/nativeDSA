@@ -18,6 +18,10 @@ export function PlaybackBar({ playback, count }: PlaybackBarProps) {
       <Slider
         accessibilityLabel="Moment"
         accessibilityValue={{ min: 0, max: count, now: position, text: progress }}
+        aria-valuemin={0}
+        aria-valuemax={count}
+        aria-valuenow={position}
+        aria-valuetext={progress}
         minimumValue={0}
         maximumValue={count}
         step={1}

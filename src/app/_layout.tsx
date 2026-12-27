@@ -60,6 +60,8 @@ export default function RootLayout() {
         >
           {/* The title is what the back button says to screen readers. */}
           <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Lessons" }} />
+          <Stack.Screen name="learn/[lesson]" options={{ title: "" }} />
+          <Stack.Screen name="challenges/[challenge]" options={{ title: "" }} />
           <Stack.Screen name="+not-found" options={{ title: "" }} />
         </Stack>
       </ThemeProvider>
