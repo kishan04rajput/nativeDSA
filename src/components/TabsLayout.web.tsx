@@ -1,7 +1,18 @@
-import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from "expo-router/ui";
+import { defaultTabsSlotRender, TabList, Tabs, TabSlot, TabTrigger, type TabsSlotRenderOptions, type TabTriggerSlotProps } from "expo-router/ui";
+import { cloneElement } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { COLORS, SPACE, TOUCH_SIZE } from "@/theme";
 import { AppText } from "./AppText";
+
+/** Overrides expo-router's flexShrink: 0 on the focused tab screen so inner ScrollViews can scroll. */
+function renderTabScreen(
+  descriptor: Parameters<typeof defaultTabsSlotRender>[0],
+  options: TabsSlotRenderOptions,
+) {
+  const screen = defaultTabsSlotRender(descriptor, options);
+  if (!screen || !options.isFocused) return screen;
+  return cloneElement(screen, { style: [screen.props.style, styles.screenFocused] });
+}
 
 /** On the website the tabs are a menu at the top of the page. */
 export function TabsLayout() {
@@ -19,7 +30,7 @@ export function TabsLayout() {
         </TabTrigger>
       </TabList>
       <View style={styles.content}>
-        <TabSlot />
+        <TabSlot style={styles.slot} renderFn={renderTabScreen} />
       </View>
     </Tabs>
   );
@@ -53,5 +64,8 @@ const styles = StyleSheet.create({
   linkCurrent: { borderBottomColor: COLORS.gold },
   linkText: { color: COLORS.inkMuted },
   linkTextCurrent: { color: COLORS.ink },
-  content: { flex: 1 },
+  content: { flex: 1, minHeight: 0 },
+  /** Overrides expo-router's ScreenContainer { flexGrow: 1, flexShrink: 0 } which breaks web scrolling. */
+  slot: { flex: 1, minHeight: 0 },
+  screenFocused: { flexShrink: 1, minHeight: 0 },
 });
